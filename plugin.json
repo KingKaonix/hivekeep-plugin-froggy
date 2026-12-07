@@ -7,7 +7,7 @@
   "author": "Hivekeep Froggy contributors",
   "license": "MIT",
   "main": "index.ts",
-  "hivekeep": ">=0.41.0",
+  "hivekeep": ">=0.0.0",
   "icon": "🐸",
   "permissions": ["storage", "agents", "http:gitingest.com"],
   "config": {
