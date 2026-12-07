@@ -1,0 +1,36 @@
+{
+  "$schema": "https://unpkg.com/@hivekeep/sdk/schemas/plugin-manifest.schema.json",
+  "name": "hivekeep-froggy",
+  "displayName": "Froggy",
+  "version": "0.1.0",
+  "description": "Multi-agent orchestration, durable project memory, and general-purpose tools for Hivekeep, guided by Extreme Programming.",
+  "author": "Hivekeep Froggy contributors",
+  "license": "MIT",
+  "main": "index.ts",
+  "hivekeep": ">=0.41.0",
+  "icon": "🐸",
+  "permissions": ["storage", "agents", "http:gitingest.com"],
+  "config": {
+    "memoryWriterAgentIds": {
+      "type": "text",
+      "label": "Memory writer agent ids",
+      "description": "Optional comma-separated Agent ids allowed to change project memory (save/remove/restore/backup). Leave empty to let every Agent write.",
+      "default": ""
+    },
+    "loopIntervalMinutes": {
+      "type": "number",
+      "label": "Orchestrator loop interval (minutes)",
+      "description": "Default delay between orchestration reminders when a loop is started without an explicit interval.",
+      "default": 10,
+      "min": 1,
+      "max": 35791
+    },
+    "loopReminder": {
+      "type": "text",
+      "label": "Orchestrator loop reminder",
+      "description": "Message enqueued to the Agent on each loop tick. Leave empty to use the built-in coordination reminder.",
+      "default": ""
+    }
+  },
+  "tags": ["memory", "orchestration", "project-management", "extreme-programming", "developer-tools"]
+}

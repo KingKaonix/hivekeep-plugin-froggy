@@ -1,0 +1,43 @@
+{
+  "name": "hivekeep-froggy",
+  "version": "0.1.0",
+  "description": "Multi-agent orchestration, durable project memory, and general-purpose tools for Hivekeep, guided by Extreme Programming.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "keywords": [
+    "hivekeep-plugin",
+    "hivekeep",
+    "memory",
+    "orchestration",
+    "extreme-programming",
+    "ai-agent"
+  ],
+  "files": [
+    "index.ts",
+    "src",
+    "agents",
+    "skills",
+    "plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@hivekeep/sdk": "*"
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@hivekeep/sdk": "^0.10.0",
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  }
+}

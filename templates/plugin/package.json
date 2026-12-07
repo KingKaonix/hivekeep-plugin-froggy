@@ -1,0 +1,19 @@
+{
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "__DESCRIPTION__",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["hivekeep-plugin", "hivekeep"],
+  "files": ["index.ts", "plugin.json", "README.md"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@hivekeep/sdk": "*"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}

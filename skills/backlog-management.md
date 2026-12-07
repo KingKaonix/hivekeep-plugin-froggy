@@ -1,0 +1,52 @@
+---
+name: backlog-management
+description: Keep simple delivery tracking and valuable project knowledge through the structured store or an explicitly chosen external tracker.
+---
+
+# Backlog Management
+
+Use tracking to coordinate, resume and verify delivery, not as an approval queue. Create only tasks with a coherent outcome; do not create a ticket for every worker, test or trial.
+
+## Source of truth
+
+Use one authoritative backlog. By default use `task-board` in the canonical project's `.opencode/memory/memory.db`, shared across its worktrees. Do not maintain a parallel Markdown backlog or coordination journal as live state. Existing Markdown files are not automatically imported or deleted; agree a migration before changing their authority.
+
+If Linear or Trello is explicitly requested, discover its actual MCP tools, destinations, statuses and members before writing. An unresolved destination blocks publication, not independently actionable work. Do not silently replace an external tracker with local state or synchronize two authoritative backlogs. External trackers retain their established ownership rules.
+
+## Simple tasks
+
+Each task has an ID, title, status and detailed Markdown description. Statuses are `todo`, `in-progress`, `blocked`, `review`, `done`.
+
+Keep scope, observable acceptance, established state, blocker, next action and necessary evidence/recovery links in one coherent current description. Include worker/session/workspace references when needed to resume. Keep title, status and description consistent by replacing obsolete sections, not appending each transition. There are no task notes, update feeds or history sections. Detailed trials stay in linked reports; do not generate reports merely to relocate redundant prose. Dispatch is not proof of execution; an experiment or static check does not establish product acceptance.
+
+Search before creating, preserve IDs and concurrent work, and verify writes. Narrow discovery with a status, topic or query. Read full affected records before replacing content and use the returned version for updates. If rendering is truncated, obtain the missing text through an authorized path; if it remains unread or inaccessible, stop that replacement and report incomplete coverage. Excerpts and summaries do not substitute for the full record.
+
+## Ownership and knowledge
+
+The product owner clarifies product intent, priorities, acceptance and initial scope. The orchestrator owns execution within that mandate, including assignments, sequencing and integration. Preserve explicit user constraints and report meaningful scope adjustments.
+
+All agents may read `task-board` and `knowledge`. Only `memory-manager` may save, remove or restore records, or create verified copies with `memory-backup`. Never bypass those tools with SQL, shell or file edits. Use the current `expectedVersion` from a full read to update or remove a record. For large records, get offset/limit slices and continue with the same version and returned next offset.
+
+Delegate verified new facts, coordinator decisions, conclusions made obsolete by those facts, bounded scope, affected IDs and evidence links, not the entire session or prewritten prose. Request an updated current state and reusable lessons, not preservation of every prior chain. Preserve unique user constraints, unresolved risks and recovery references; honor explicit user retention instructions and report any resulting limitation. Keep one writer per delegated scope until handback; inspect partial writes after termination before reassigning. Resolve conflicts instead of forcing writes.
+
+The manager decides which knowledge has durable decision value: constraints, performance tips, pitfalls, failure causes, recovery procedures and design decisions. Entries state current conclusions, their conditions, uncertainty and evidence links, not the sequence of trials. Replace obsolete explanations instead of appending contradictory verdicts; retain a refuted lead only as a useful warning against repeating a mistake, with its conditions and source. The manager searches before creating, corrects and merges existing entries, and may refuse material or return `No change`. Temporary status stays in tasks; logs and detailed measurements stay in referenced files. Knowledge removal hides current content but retains technical recovery history; it is not erasure. The manager must preserve unique constraints, unresolved risks and recovery information unless evidence explicitly supersedes them. Save and verify merged content before removing duplicates. Size alone is not a removal criterion.
+
+`/memory-review` runs through memory-reviewer, whose mutations are rejected by the record tools. It reports proposals; user-approved application is a separate memory-manager pass. History retains current + one previous version, not a full timeline; removal keeps only the last saved content and a distinct removal token. Each edit replaces the previous version, so request an explicit backup before broad curation when that buffer is insufficient. Restoring a retained version requires the current record token, or the fresh removal token for deleted knowledge, and creates a new current version. Recheck acceptance and references after restoration; recovery is not routine context or activity tracking.
+
+Verify the resulting affected records against execution decisions and supplied evidence, not just the receipt: current titles, statuses, blockers and next steps must agree, with necessary recovery references preserved. A receipt proves persistence, not correctness or task acceptance. Version conflicts, incomplete reads or partial writes remain visible.
+
+## Delivery and recovery
+
+Mark done only when acceptance and required independent review are complete; code delivery also includes integration and relevant checks. Keep pending review and blocking findings visible. Record reviewer session, reviewed diff/revision, findings and disposition in the existing task, with detailed reports linked rather than copied.
+
+For active work, retain each worker's bounded assignment, agent, session ID, branch, worktree path and last validated SHA/checks when relevant. Associate sessions with their deliverable, not merely a role. On resume, recover missing references from relevant tasks and verify sessions and Git state; memory is not proof of present activity.
+
+For temporary workspaces, record `active`, `retained` with reason/next step, or `removed` after verification in the associated task description. A done task may still have unresolved workspace cleanup. Preserve branches, recovery refs and evidence outside workspaces being removed. Unknown ownership or activity blocks removal. Follow the orchestrator's workspace lifecycle.
+
+The SQLite database and linked evidence are local project data, not protected by code commits unless explicitly included. Do not automatically commit/publish memory, change ignore rules or delete backups. Before removing an authoritative checkout, verify recovery elsewhere. Migration backups are retained until their owner explicitly authorizes cleanup.
+
+## Keep work moving
+
+Prefer finishing useful increments over maximizing parallel work. Start with a small number of independent assignments and adapt to resources and coordination cost. Track real dependencies, honor explicit sequencing constraints, and continue independent work when one branch is blocked.
+
+At meaningful transitions and before closure, reconcile affected tasks, pending reviews, worker assignments and workspace cleanup. Reuse valid evidence; a full-project audit is not required on every reminder. Report delivered outcomes, unfinished work and verification gaps honestly.
